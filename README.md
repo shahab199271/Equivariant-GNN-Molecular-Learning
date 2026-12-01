@@ -1,2 +1,52 @@
-# Equivariant-GNN-Molecular-Learning
-Geometric Deep Learning, E(3)/SE(3)-Equivariant Graph Neural Networks, and Geometric Transformers for 3D Molecular Representation Learning and Quantum Property Prediction.
+# Equivariant GNN Molecular Learning
+
+Geometric deep learning for three-dimensional molecular representations and quantum property prediction.
+
+**Maintainer:** Shahab Baloochi  
+**Status:** Active research and development — Phase 0. No validated QM9 prediction benchmark yet.
+
+The project investigates a fixed-coordinate, symmetry-preserving Cartesian moment backbone (ACMN, provisional name) and compares it with established molecular graph networks. The starting reference is TeachOpenCADD T036, by Joschka Groß (2022). This is an independent development project, not the original tutorial.
+
+## Current evidence
+
+The initial NumPy moment probe and differentiable PyTorch probe have been executed on synthetic inputs. They test rotations, reflections, translations, permutation, batching, tensor trace, and (in the PyTorch probe) coordinate gradients and single-batch fitting. They do not measure molecular prediction accuracy.
+
+| Study | Scope | Recorded result |
+|---|---|---|
+| 002 | NumPy, 100 trials per precision | Numerical assertions passed |
+| 003 | PyTorch CPU, 20 trials per precision | FP64 max symmetry error 3.33e-16; FP32 4.77e-7 |
+| 003 | Synthetic single-batch fit | Optimizer smoke test passed |
+| QM9 | Real-data training | Not run |
+
+Both historical probes were rerun locally before repository initialization and their JSON outputs matched the archived results in the same software environment. Numerical tolerances, rather than bitwise agreement, are the appropriate cross-platform acceptance criterion.
+
+## Reproduce the synthetic probes
+
+Python 3.11 or newer is recommended. The recorded environment uses NumPy 2.3.5 and PyTorch 2.10.0 CPU.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install numpy==2.3.5
+pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+python research/study002/symmetry_probe.py
+python research/study003/validation.py
+```
+
+The second command regenerates its local results.json. Use a disposable checkout if preserving the historical output verbatim is important. These scripts do not download data or require a GPU.
+
+## Research records
+
+- [001 — Literature and experimental plan](docs/research/001-literature-and-plan.md)
+- [002 — Mathematical design and source review](docs/research/002-mathematics-and-design.md)
+- [003 — Dataset protocol and differentiable prototype](docs/research/003-dataset-and-prototype.md)
+- [Roadmap](ROADMAP.md)
+- [Attribution and provenance](NOTICE.md)
+
+The records are dated historical working notes, not peer-reviewed findings; literature values must be checked against primary sources and must not be presented as reproduced results. The prototype is not a full ACMN implementation.
+
+## Next milestone
+
+Build a real QM9 data adapter with stable molecule IDs, frozen splits and unit validation. Reproduce the T036 baseline before comparing candidate architectures on matched splits.
+
+No claim of state-of-the-art performance, established novelty, drug-discovery efficacy or production readiness is made.
