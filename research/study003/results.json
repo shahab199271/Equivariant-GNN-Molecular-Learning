@@ -1,0 +1,99 @@
+{
+  "scope": "synthetic tests; positional index arrays only; QM9 not loaded",
+  "numpy": "2.3.5",
+  "torch": "2.10.0+cpu",
+  "split_hashes": {
+    "t036_positions": {
+      "train": {
+        "size": 17440,
+        "sha256": "9c373b36463510e2c2107796b4a0bee8330f7a6e15fcc2eb0856feb1b5e3c661"
+      },
+      "val": {
+        "size": 2180,
+        "sha256": "dcefdcc19aff61676d569cb591a6e30ab1c6b5748ec90643960e0b9fb37a350c"
+      },
+      "test": {
+        "size": 2180,
+        "sha256": "cbf5c27b637544999abfb432857632245e7879dc19155ebcea7379063cc7fb48"
+      }
+    },
+    "dimenet_positions": {
+      "train": {
+        "size": 110000,
+        "sha256": "f32a83bb3300521748940ea850aff1774300c1ba9fdab89437f0f0bfb9d6518f"
+      },
+      "val": {
+        "size": 10000,
+        "sha256": "6217deac52bc48b4ac49909b1ef7d0956b95a1dbc8d32e4a742cf149855e7a03"
+      },
+      "test": {
+        "size": 10831,
+        "sha256": "c1ad6c3aac4de86c46034d0ae5eebf2bdfa5cb844bbf48b529374d564b61cabd"
+      }
+    },
+    "gotennet_default_positions": {
+      "train": {
+        "size": 110000,
+        "sha256": "19e8be03085c017f75a34cdb792d60a766befe8b7abe7f50dc7d3c2aea3f3a77"
+      },
+      "val": {
+        "size": 10000,
+        "sha256": "95195c95f2995a543553fc285bbf8a8c13870ca42557f06e6be0b1a3f25ebae6"
+      },
+      "test": {
+        "size": 10831,
+        "sha256": "2a44b229d8bff3bcd87a4eeead29d5ef9faa384a34c2320d34ff6657e36e65d0"
+      }
+    }
+  },
+  "positional_overlap_dimenet_rows_gotennet_columns": {
+    "train": {
+      "train": 92469,
+      "val": 8426,
+      "test": 9105
+    },
+    "val": {
+      "train": 8432,
+      "val": 740,
+      "test": 828
+    },
+    "test": {
+      "train": 9099,
+      "val": 834,
+      "test": 898
+    }
+  },
+  "train_only_normalization_probe": "passed",
+  "learned_moment_probe": {
+    "torch.float64": {
+      "max_absolute_errors": {
+        "scalar": 2.220446049250313e-16,
+        "vector": 3.3306690738754696e-16,
+        "tensor": 2.220446049250313e-16,
+        "gradient": 3.122502256758253e-17,
+        "permutation": 2.220446049250313e-16,
+        "batch_isolation": 0.0,
+        "trace": 1.1102230246251565e-16
+      },
+      "trials": 20,
+      "single_batch_initial_mse": 1.3813296032603355,
+      "single_batch_final_mse": 1.0392847656046503e-05,
+      "coincident_gradients_finite": true
+    },
+    "torch.float32": {
+      "max_absolute_errors": {
+        "scalar": 2.384185791015625e-07,
+        "vector": 4.76837158203125e-07,
+        "tensor": 4.6193599700927734e-07,
+        "gradient": 9.092036634683609e-08,
+        "permutation": 2.384185791015625e-07,
+        "batch_isolation": 0.0,
+        "trace": 1.043081283569336e-07
+      },
+      "trials": 20,
+      "single_batch_initial_mse": 4.375829696655273,
+      "single_batch_final_mse": 1.5553314369753934e-05,
+      "coincident_gradients_finite": true
+    }
+  }
+}

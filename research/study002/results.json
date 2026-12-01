@@ -1,0 +1,31 @@
+{
+  "trials_per_dtype": 100,
+  "seed": 42,
+  "numpy": "2.3.5",
+  "float64": {
+    "scalar_rotation": 6.394884621840902e-14,
+    "vector_rotation": 3.9968028886505635e-15,
+    "tensor_rotation": 2.886579864025407e-15,
+    "scalar_reflection": 3.197442310920451e-14,
+    "vector_reflection": 2.886579864025407e-15,
+    "tensor_reflection": 4.440892098500626e-15,
+    "scalar_translation": 2.842170943040401e-14,
+    "permutation": 1.0658141036401503e-14,
+    "trace": 5.551115123125783e-16,
+    "batch_isolation": 0.0,
+    "coincident_finite": 0.0
+  },
+  "float32": {
+    "scalar_rotation": 1.52587890625e-05,
+    "vector_rotation": 9.5367431640625e-07,
+    "tensor_rotation": 6.258487701416016e-07,
+    "scalar_reflection": 1.9073486328125e-05,
+    "vector_reflection": 8.344650268554688e-07,
+    "tensor_reflection": 7.152557373046875e-07,
+    "scalar_translation": 3.4332275390625e-05,
+    "permutation": 7.62939453125e-06,
+    "trace": 3.129243850708008e-07,
+    "batch_isolation": 0.0,
+    "coincident_finite": 0.0
+  }
+}
