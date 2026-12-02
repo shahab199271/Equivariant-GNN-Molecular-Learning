@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "protocol": "t036",
+  "target": [
+    "r2",
+    "bohr^2"
+  ],
+  "target_index": 5,
+  "split_seed": 420,
+  "train_n": 17440,
+  "val_n": 2180,
+  "test_n": 2180,
+  "split_sha256": {
+    "train": "0c2e09f12b78cf9e33574c329f7d0b0ebf60fdbbf74e6768089f13c2772ad5ef",
+    "val": "8ade31f020adad6855db3f405a82b6b2e80f3bff616b16b06285c67575bfff3e",
+    "test": "08181a55b0d9e080c9407c57686441c2521115b124157e12e7e4daedf0572eb5"
+  },
+  "smoke_processed_sha256": "9c58622125e8768329e0035b59c1d3c7446fac13de64b5ad6610bf07fe0ae9a5",
+  "device": "cpu",
+  "batch_size": 32,
+  "width": 64,
+  "weight_decay": 1e-8,
+  "cache_samples": true,
+  "neural": {
+    "t036-invariant": {
+      "epochs": 25,
+      "lr": 0.0002,
+      "layers": 2,
+      "seeds": [
+        42,
+        420,
+        2026
+      ]
+    },
+    "t036-xyz-gin": {
+      "epochs": 100,
+      "lr": 0.0003,
+      "layers": 4,
+      "seeds": [
+        42,
+        420,
+        2026
+      ]
+    }
+  },
+  "classical": {
+    "models": [
+      "mean",
+      "median",
+      "counts",
+      "radial"
+    ],
+    "seed": 2026,
+    "ridge": 0.0001
+  },
+  "selection": "minimum validation MAE; first epoch wins ties; no test-based tuning",
+  "reference_values": {
+    "source": "https://github.com/volkamerlab/teachopencadd/blob/834b9ff59af69e8ba8d42aae23e92c15eb734ef0/teachopencadd/talktorials/T036_e3_equivariant_gnn/talktorial.ipynb",
+    "test_mae": {
+      "t036-invariant": 3.446,
+      "t036-xyz-gin": 35.183
+    },
+    "note": "Tutorial values only; not independently reproduced."
+  }
+}

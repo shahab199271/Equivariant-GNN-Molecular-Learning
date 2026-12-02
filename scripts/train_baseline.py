@@ -41,6 +41,8 @@ def main():
     parser.add_argument("--batch-size", type=int)
     parser.add_argument("--weight-decay", type=float, default=1e-8)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
+    parser.add_argument("--cache-samples", action="store_true",
+                        help="Cache validated train/val samples in RAM")
     parser.add_argument("--smoke", action="store_true", help="128 train + 64 val; not a benchmark")
     parser.add_argument("--evaluate-test", action="store_true", help="Only after settings are frozen")
     args = parser.parse_args()
@@ -67,6 +69,9 @@ def main():
     if args.smoke:
         subsets["train"] = Subset(subsets["train"], range(128))
         subsets["val"] = Subset(subsets["val"], range(64))
+    if args.cache_samples:
+        for name in ("train", "val"):
+            subsets[name] = [subsets[name][i] for i in range(len(subsets[name]))]
     generator = torch.Generator().manual_seed(args.seed)
     loaders = {name: DataLoader(subsets[name], batch_size=batch_size,
                                 shuffle=name == "train",
@@ -104,6 +109,7 @@ def main():
         "versions": {"python": platform.python_version(), "torch": torch.__version__,
                      "pyg": torch_geometric.__version__, "numpy": np.__version__},
         "hardware": torch.cuda.get_device_name(device) if device.type == "cuda" else platform.processor(),
+        "torch_threads": torch.get_num_threads(),
         "split_sha256": manifest["split_sha256"], "processed_sha256": manifest["processed_sha256"],
         "train_n": len(subsets["train"]), "val_n": len(subsets["val"]),
         "parameters": sum(p.numel() for p in model.parameters() if p.requires_grad),

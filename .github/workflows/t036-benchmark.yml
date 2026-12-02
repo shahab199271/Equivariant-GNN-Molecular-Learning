@@ -1,0 +1,136 @@
+name: T036 full reproduction
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/t036-benchmark.yml'
+      - 'benchmarks/t036_plan.json'
+      - 'scripts/benchmark_t036.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: t036-benchmark-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  OMP_NUM_THREADS: '2'
+  MKL_NUM_THREADS: '2'
+  PYTHONHASHSEED: '0'
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements-research.txt
+      - run: python -m pytest -q
+      - run: python -m scripts.prepare_qm9 --root data --manifest runs/t036-split.json --protocol t036
+      - run: python -m scripts.benchmark_t036 verify --manifest runs/t036-split.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frozen-split
+          path: runs/t036-split.json
+          if-no-files-found: error
+          retention-days: 90
+  neural:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        model: [t036-invariant, t036-xyz-gin]
+        seed: [42, 420, 2026]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements-research.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: frozen-split
+          path: runs
+      - name: Train full reference and evaluate frozen holdout
+        env:
+          MODEL: ${{ matrix.model }}
+          SEED: ${{ matrix.seed }}
+        run: |
+          python -m scripts.benchmark_t036 run --root data --manifest runs/t036-split.json --output "runs/$MODEL-$SEED" --model "$MODEL" --seed "$SEED"
+          python -m pip freeze > "runs/$MODEL-$SEED/environment.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: result-${{ matrix.model }}-${{ matrix.seed }}
+          path: runs/${{ matrix.model }}-${{ matrix.seed }}/
+          if-no-files-found: error
+          retention-days: 90
+  classical:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements-research.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: frozen-split
+          path: runs
+      - name: Fit train-only classical baselines
+        run: |
+          for model in mean median counts radial; do
+            python -m scripts.benchmark_t036 run --root data --manifest runs/t036-split.json --output "runs/classical/$model-2026" --model "$model" --seed 2026
+            python -m pip freeze > "runs/classical/$model-2026/environment.txt"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: result-classical
+          path: runs/classical/
+          if-no-files-found: error
+          retention-days: 90
+  aggregate:
+    needs: [neural, classical]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: frozen-split
+          path: frozen
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: result-*
+          path: collected
+      - name: Audit all ten runs and recompute metrics
+        run: |
+          python -m scripts.benchmark_t036 aggregate --manifest frozen/t036-split.json --inputs collected --output summary
+          cat summary/benchmark.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audited-benchmark-summary
+          path: |
+            summary/
+            benchmarks/t036_plan.json
+          if-no-files-found: error
+          retention-days: 90

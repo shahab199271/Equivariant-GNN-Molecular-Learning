@@ -16,7 +16,7 @@ The initial NumPy moment probe and differentiable PyTorch probe have been execut
 | 002 | NumPy, 100 trials per precision | Numerical assertions passed |
 | 003 | PyTorch CPU, 20 trials per precision | FP64 max symmetry error 3.33e-16; FP32 4.77e-7 |
 | 003 | Synthetic single-batch fit | Optimizer smoke test passed |
-| QM9 | Real-data training | Not run |
+| QM9 | Real-data smoke (128 train, 64 validation, one epoch) | Passed; [recorded values](results/t036-smoke-2026-12-01.json) |
 
 Both historical probes were rerun locally before repository initialization and their JSON outputs matched the archived results in the same software environment. Numerical tolerances, rather than bitwise agreement, are the appropriate cross-platform acceptance criterion.
 
@@ -50,6 +50,6 @@ The records are dated historical working notes, not peer-reviewed findings; lite
 - [QM9 data protocol and setup](docs/qm9-protocol.md)
 - [T036 reproduction protocol and training commands](docs/t036-reproduction.md)
 
-Implemented: molecule-ID split manifests, data validation, distance-only scalar GNN, XYZ GIN, GCN/GIN/GINE, mean/median and train-only counts/radial regression. The real-data smoke workflow checks the pipeline on a small subset; it does not establish accuracy. Full T036 reproduction and matched QM9 experiments remain pending.
+Implemented: molecule-ID split manifests, data validation, distance-only scalar GNN, XYZ GIN, GCN/GIN/GINE, mean/median and train-only counts/radial regression. The real-data smoke workflow checks the pipeline on a small subset; it does not establish accuracy. Full T036 reproduction is specified in the [frozen experiment plan](docs/t036-full-benchmark.md); no completed benchmark is claimed until the audited results are available. Matched QM9 experiments remain pending.
 
 No claim of state-of-the-art performance, established novelty, drug-discovery efficacy or production readiness is made.
