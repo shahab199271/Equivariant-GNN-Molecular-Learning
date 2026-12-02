@@ -1,0 +1,34 @@
+{
+  "scope": "real-QM9-smoke-not-benchmark",
+  "workflow_run": 46750741246,
+  "source_commit": "843ad8c879ad222f9244015a98c56ee26a2f6669",
+  "source": "https://github.com/shahab199271/Equivariant-GNN-Molecular-Learning/actions/runs/46750741246",
+  "target": [
+    "r2",
+    "bohr^2"
+  ],
+  "train_n": 128,
+  "val_n": 64,
+  "epochs": 1,
+  "seed": 2026,
+  "test": null,
+  "models": {
+    "t036-invariant": {
+      "train_mae_rounded": 936.302,
+      "val": {
+        "mae": 950.1860194206238,
+        "mse": 940255.5028063983,
+        "rmse": 969.6677280421362
+      }
+    },
+    "t036-xyz-gin": {
+      "train_mae_rounded": 948.314,
+      "val": {
+        "mae": 980.0113625526428,
+        "mse": 1002018.8458432666,
+        "rmse": 1001.008913967936
+      }
+    }
+  },
+  "note": "Transcribed verified CI log values; smoke results do not establish predictive accuracy."
+}
