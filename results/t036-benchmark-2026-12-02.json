@@ -1,0 +1,115 @@
+{
+  "scope": "Independent T036 reference reproduction, filtered QM9; CPU; not matched-budget or full QM9",
+  "target": [
+    "r2",
+    "bohr^2"
+  ],
+  "source_commit": "04be14ac3b3112b33b0b51f32a60ad5677415590",
+  "workflow_run": 46865092193,
+  "aggregate_job": 143413309050,
+  "summary_artifact": 15597121144,
+  "source": "https://github.com/shahab199271/Equivariant-GNN-Molecular-Learning/actions/runs/46865092193",
+  "date": "2026-12-02",
+  "train_n": 17440,
+  "val_n": 2180,
+  "test_n": 2180,
+  "split_seed": 420,
+  "device": "cpu",
+  "source_note": "Metrics transcribed from successful audited aggregate and individual job logs; checkpoint and prediction files reside in workflow artifacts. Best epochs omitted here; full histories reside in individual reports.",
+  "runs": [
+    {
+      "model": "t036-invariant",
+      "seed": 42,
+      "val_mae": 3.3161344125730183,
+      "test_mae": 3.242686091431784,
+      "test_rmse": 4.631521598509988
+    },
+    {
+      "model": "t036-invariant",
+      "seed": 420,
+      "val_mae": 3.2894159789479107,
+      "test_mae": 3.340634372256218,
+      "test_rmse": 4.634801972024671
+    },
+    {
+      "model": "t036-invariant",
+      "seed": 2026,
+      "val_mae": 3.3458026011055764,
+      "test_mae": 3.4834361365082067,
+      "test_rmse": 5.345367237131634
+    },
+    {
+      "model": "t036-xyz-gin",
+      "seed": 42,
+      "val_mae": 32.18795142217514,
+      "test_mae": 32.75598963466259,
+      "test_rmse": 48.113995177724455
+    },
+    {
+      "model": "t036-xyz-gin",
+      "seed": 420,
+      "val_mae": 32.667174075065404,
+      "test_mae": 34.384323708070525,
+      "test_rmse": 51.247815202985855
+    },
+    {
+      "model": "t036-xyz-gin",
+      "seed": 2026,
+      "val_mae": 32.690615844726565,
+      "test_mae": 34.27306619346689,
+      "test_rmse": 51.1772405307402
+    },
+    {
+      "model": "mean",
+      "seed": 2026,
+      "val_mae": 170.5215284994983,
+      "test_mae": 169.76619616867205,
+      "test_rmse": 236.62840080163988
+    },
+    {
+      "model": "median",
+      "seed": 2026,
+      "val_mae": 168.50783789398474,
+      "test_mae": 167.0649600527702,
+      "test_rmse": 237.95317103555902
+    },
+    {
+      "model": "counts",
+      "seed": 2026,
+      "val_mae": 136.2324011356459,
+      "test_mae": 133.79402484018868,
+      "test_rmse": 188.0541885097529
+    },
+    {
+      "model": "radial",
+      "seed": 2026,
+      "val_mae": 14.356258812300656,
+      "test_mae": 14.150225175630062,
+      "test_rmse": 21.18641897291566
+    }
+  ],
+  "summary": {
+    "invariant": {
+      "val_mae_mean": 3.3171,
+      "val_mae_sample_sd": 0.0282,
+      "test_mae_mean": 3.3556,
+      "test_mae_sample_sd": 0.1211,
+      "test_rmse_mean": 4.8706,
+      "test_rmse_sample_sd": 0.4112
+    },
+    "xyz_gin": {
+      "val_mae_mean": 32.5152,
+      "val_mae_sample_sd": 0.2837,
+      "test_mae_mean": 33.8045,
+      "test_mae_sample_sd": 0.9097,
+      "test_rmse_mean": 50.1797,
+      "test_rmse_sample_sd": 1.7893
+    }
+  },
+  "limitations": [
+    "Single data split, three initialization/shuffle seeds; not independent datasets.",
+    "Original architectures and training budgets differ; no causal claim from comparison.",
+    "Original tutorial reference values are from a different execution environment; no statistical superiority claim.",
+    "No ACMN or GPU results, no SOTA claim."
+  ]
+}
