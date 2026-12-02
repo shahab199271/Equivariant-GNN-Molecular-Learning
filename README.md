@@ -55,6 +55,10 @@ The records are dated historical working notes, not peer-reviewed findings; lite
 
 See the [full results and limitations](results/t036-benchmark-2026-12-02.md). These are filtered-QM9 reference results, not ACMN, full-QM9 or state-of-the-art claims.
 
+## Phase 3 — ACMN research
+
+[Phase 3.1 architecture and validation-only pilot](docs/acmn-phase3.md): radial bases, invariant scalar updates, local equivariant Cartesian moments through rank 2, mixed contractions, chemical gates and train-only radial residual readout. Accuracy results pending; no new test-set results or novelty claim.
+
 ## QM9 pipeline and reference baselines
 
 - [QM9 data protocol and setup](docs/qm9-protocol.md)

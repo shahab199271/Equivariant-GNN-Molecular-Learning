@@ -14,7 +14,7 @@ def seed_all(seed):
         torch.cuda.manual_seed_all(seed)
 
 
-def run_epoch(model, loader, device, optimizer=None, collect=False):
+def run_epoch(model, loader, device, optimizer=None, collect=False, loss_scale=1.):
     training = optimizer is not None
     model.train(training)
     abs_sum = sq_sum = 0.
@@ -29,7 +29,7 @@ def run_epoch(model, loader, device, optimizer=None, collect=False):
             if prediction.shape != batch.y.shape or prediction.ndim != 2 or prediction.shape[1] != 1:
                 raise ValueError("Prediction/target shape mismatch")
             error = prediction - batch.y
-            loss = error.square().mean()
+            loss = error.square().mean() / (loss_scale ** 2)
             if not torch.isfinite(loss):
                 raise FloatingPointError("Non-finite MSE")
             if training:
@@ -50,13 +50,15 @@ def run_epoch(model, loader, device, optimizer=None, collect=False):
     return metrics, predictions
 
 
-def fit_neural(model, train, val, device, epochs, lr, weight_decay, checkpoint):
+def fit_neural(model, train, val, device, epochs, lr, weight_decay, checkpoint, loss_scale=1.):
+    if not math.isfinite(loss_scale) or loss_scale <= 0:
+        raise ValueError("Invalid training loss scale")
     if epochs < 1:
         raise ValueError("At least one epoch is required")
     optimizer = torch.optim.Adam(model.parameters(), lr=lr, weight_decay=weight_decay)
     history, best, best_epoch = [], float("inf"), None
     for epoch in range(1, epochs + 1):
-        train_metrics, _ = run_epoch(model, train, device, optimizer)
+        train_metrics, _ = run_epoch(model, train, device, optimizer, loss_scale=loss_scale)
         val_metrics, _ = run_epoch(model, val, device)
         history.append({"epoch": epoch, "train": train_metrics, "val": val_metrics})
         if val_metrics["mae"] < best:
