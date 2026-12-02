@@ -1,0 +1,39 @@
+name: Real QM9 smoke
+on:
+  pull_request:
+    paths:
+      - 'geomol/**'
+      - 'scripts/**'
+      - 'requirements-research.txt'
+      - '.github/workflows/qm9-smoke.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements-research.txt
+      - name: Prepare real QM9 and freeze molecule IDs
+        run: python -m scripts.prepare_qm9 --root data --manifest runs/t036-split.json --protocol t036
+      - name: Train distance-only reference on a small real-data subset
+        run: python -m scripts.train_baseline --root data --manifest runs/t036-split.json --output runs/invariant-smoke --model t036-invariant --smoke
+      - name: Train XYZ GIN reference on the same small real-data subset
+        run: python -m scripts.train_baseline --root data --manifest runs/t036-split.json --output runs/xyz-gin-smoke --model t036-xyz-gin --smoke
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qm9-smoke-reports
+          path: |
+            runs/t036-split.json
+            runs/*-smoke/report.json
+            runs/*-smoke/val_predictions.csv
+          if-no-files-found: error
