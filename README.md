@@ -3,7 +3,7 @@
 Geometric deep learning for three-dimensional molecular representations and quantum property prediction.
 
 **Maintainer:** Shahab Baloochi  
-**Status:** Active research and development — data pipeline and reference baselines. No validated QM9 prediction benchmark yet.
+**Status:** Active research and development — data pipeline and reference baselines. First audited T036 subset benchmark completed.
 
 The project investigates a fixed-coordinate, symmetry-preserving Cartesian moment backbone (ACMN, provisional name) and compares it with established molecular graph networks. The starting reference is TeachOpenCADD T036, by Joschka Groß (2022). This is an independent development project, not the original tutorial.
 
@@ -45,11 +45,21 @@ The second command regenerates its local results.json. Use a disposable checkout
 
 The records are dated historical working notes, not peer-reviewed findings; literature values must be checked against primary sources and must not be presented as reproduced results. The prototype is not a full ACMN implementation.
 
+## First audited T036 benchmark
+
+| Model | Test MAE (bohr²) |
+|---|---:|
+| Distance-only invariant GNN (3 seeds) | 3.3556 ± 0.1211 |
+| Radial regression (single fit) | 14.1502 |
+| XYZ-GIN (3 seeds) | 33.8045 ± 0.9097 |
+
+See the [full results and limitations](results/t036-benchmark-2026-12-02.md). These are filtered-QM9 reference results, not ACMN, full-QM9 or state-of-the-art claims.
+
 ## QM9 pipeline and reference baselines
 
 - [QM9 data protocol and setup](docs/qm9-protocol.md)
 - [T036 reproduction protocol and training commands](docs/t036-reproduction.md)
 
-Implemented: molecule-ID split manifests, data validation, distance-only scalar GNN, XYZ GIN, GCN/GIN/GINE, mean/median and train-only counts/radial regression. The real-data smoke workflow checks the pipeline on a small subset; it does not establish accuracy. Full T036 reproduction is specified in the [frozen experiment plan](docs/t036-full-benchmark.md); no completed benchmark is claimed until the audited results are available. Matched QM9 experiments remain pending.
+Implemented: molecule-ID split manifests, data validation, distance-only scalar GNN, XYZ GIN, GCN/GIN/GINE, mean/median and train-only counts/radial regression. The real-data smoke workflow checks the pipeline on a small subset; it does not establish accuracy. Full T036 reproduction is specified in the [frozen experiment plan](docs/t036-full-benchmark.md); the first audited CPU benchmark is now complete. See [results](results/t036-benchmark-2026-12-02.md). Matched QM9 experiments remain pending.
 
 No claim of state-of-the-art performance, established novelty, drug-discovery efficacy or production readiness is made.
