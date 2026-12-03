@@ -1,0 +1,102 @@
+name: ACMN persistent geometric attention
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'geomol/persistent.py'
+      - 'scripts/train_acmn_advanced.py'
+      - 'scripts/aggregate_acmn_advanced.py'
+      - 'benchmarks/acmn_advanced.json'
+      - '.github/workflows/acmn-advanced.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OMP_NUM_THREADS: '2'
+  MKL_NUM_THREADS: '2'
+  PYTHONHASHSEED: '0'
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements-research.txt
+      - run: python -m pytest -q
+      - run: python -m scripts.prepare_qm9 --root data --manifest runs/t036-split.json --protocol t036
+      - run: python -m scripts.benchmark_t036 verify --manifest runs/t036-split.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: acmn-frozen-split
+          path: runs/t036-split.json
+          if-no-files-found: error
+  train:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        variant: [distance-mass-75, scalar-chemical-mass-75, local-moments-mass-75, persistent-mass-75, attention-mass-75, local-moments-mass-150, attention-mass-150]
+        seed: [42, 420, 2026]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements-research.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: acmn-frozen-split
+          path: runs
+      - name: Train full T036 subset with validation-only selection
+        env:
+          VARIANT: ${{ matrix.variant }}
+          SEED: ${{ matrix.seed }}
+        run: |
+          python -m scripts.train_acmn_advanced --root data --manifest runs/t036-split.json --variant "$VARIANT" --seed "$SEED" --output "runs/$VARIANT-$SEED"
+          python -m pip freeze > "runs/$VARIANT-$SEED/environment.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: acmn-advanced-${{ matrix.variant }}-${{ matrix.seed }}
+          path: runs/${{ matrix.variant }}-${{ matrix.seed }}/
+          if-no-files-found: error
+          retention-days: 90
+  aggregate:
+    needs: train
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: acmn-frozen-split
+          path: frozen
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: acmn-advanced-*
+          path: collected
+      - run: |
+          python -m scripts.aggregate_acmn_advanced --manifest frozen/t036-split.json --inputs collected --output summary
+          cat summary/advanced.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: acmn-audited-advanced-summary
+          path: summary/
+          if-no-files-found: error
+          retention-days: 90

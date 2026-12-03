@@ -1,0 +1,83 @@
+{
+  "scope": "validation only; T036 subset",
+  "source_commit": "2a47d3b7fb84280b0f906fa50c119f024116eaed",
+  "workflow_run": 47113260882,
+  "aggregate_job": 144325946620,
+  "artifact": 15732881322,
+  "seeds": [
+    42,
+    420,
+    2026
+  ],
+  "train_n": 17440,
+  "val_n": 2180,
+  "epochs_total": 750,
+  "test": null,
+  "target": [
+    "r2",
+    "bohr^2"
+  ],
+  "source_note": "Rounded metrics transcribed from successful aggregate log. Individual long-model metrics and prior are from corresponding job logs.",
+  "results": [
+    {
+      "variant": "acmn-4-mass-long",
+      "mae_mean": 0.21793,
+      "mae_sd": 0.01046,
+      "rmse_mean": 0.317,
+      "rmse_sd": 0.01654,
+      "parameters": 68257
+    },
+    {
+      "variant": "acmn-4-radial-long",
+      "mae_mean": 0.58323,
+      "mae_sd": 0.0266,
+      "rmse_mean": 0.88668,
+      "rmse_sd": 0.03683,
+      "parameters": 68257
+    },
+    {
+      "variant": "acmn-4-radial",
+      "mae_mean": 1.15776,
+      "mae_sd": 0.07542,
+      "rmse_mean": 1.66457,
+      "rmse_sd": 0.07882,
+      "parameters": 68257
+    },
+    {
+      "variant": "distance-radial",
+      "mae_mean": 1.84216,
+      "mae_sd": 0.2758,
+      "rmse_mean": 2.53181,
+      "rmse_sd": 0.38357,
+      "parameters": 51969
+    },
+    {
+      "variant": "acmn-0-chemical-radial",
+      "mae_mean": 2.08752,
+      "mae_sd": 0.12235,
+      "rmse_mean": 3.01786,
+      "rmse_sd": 0.11535,
+      "parameters": 63105
+    },
+    {
+      "variant": "acmn-0-radial",
+      "mae_mean": 2.12529,
+      "mae_sd": 0.15978,
+      "rmse_mean": 3.05863,
+      "rmse_sd": 0.20068,
+      "parameters": 62593
+    }
+  ],
+  "mass_long_by_seed": [
+    0.20831459815349054,
+    0.21641371140786267,
+    0.22906246360288848
+  ],
+  "centroid_long_by_seed": [
+    0.6096017960014694,
+    0.5836692180108587,
+    0.5564057166423273
+  ],
+  "mass_prior_mae": 2.1200948102758566,
+  "centroid_prior_mae": 14.356258812300656
+}
