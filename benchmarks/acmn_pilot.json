@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "scope": "phase3.1 exploratory validation only",
+  "protocol": "t036",
+  "target_index": 5,
+  "target": [
+    "r2",
+    "bohr^2"
+  ],
+  "seed": 42,
+  "variants": [
+    "distance-normalized",
+    "acmn-0",
+    "acmn-1",
+    "acmn-2",
+    "acmn-3",
+    "acmn-4",
+    "acmn-4-radial"
+  ],
+  "epochs": 25,
+  "batch_size": 32,
+  "width": 64,
+  "layers": 2,
+  "moment_channels": 8,
+  "radial_count": 16,
+  "cutoff_angstrom": 8,
+  "lr": 0.0002,
+  "weight_decay": 1e-8,
+  "device": "cpu",
+  "selection": "validation MAE only; no test evaluation",
+  "notes": "Single-seed pilot; equal width, layers, optimizer and epochs but different parameter counts and runtime. Not a definitive ablation or novelty claim."
+}

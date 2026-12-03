@@ -2,9 +2,10 @@
 
 Maintainer: Shahab Baloochi
 
-- [ ] Phase 0: research archive, reproducible synthetic validation and review of initial pull request.
-- [ ] Phase 1: QM9 data adapter, dataset checksums, molecule-ID split manifests, unit tests, train-only normalization.
-- [ ] Phase 2: reproduce T036 filtered subset and original training settings; then matched-budget baselines (mean/median, atom counts, radial regression, GCN, GIN/GINE).
+- [x] Phase 0: research archive, reproducible synthetic validation and review of initial pull request.
+- [x] Phase 1: QM9 data adapter, dataset checksums, molecule-ID split manifests, unit tests, train-only normalization.
+- [x] Phase 2: independent T036 reproduction with three seeds and mean/median/counts/radial fits.
+  - [ ] Matched-budget GCN, GIN/GINE and external reference comparisons remain pending.
 - [ ] Phase 3: modular ACMN variants, scalar/vector/rank-2 moments, mixed contractions, chemical gates and physical readouts.
 - [ ] Phase 4: controlled comparison with EGNN, PaiNN and GotenNet, then additional directional/attention models where justified.
 - [ ] Phase 5: label-efficiency and OOD tests, uncertainty, multiple seeds and paired error analyses.
@@ -15,4 +16,4 @@ Maintainer: Shahab Baloochi
 
 Keep published reference values separate from measured results. Record source commit, dataset checksum, stable molecule IDs, split hash, target units, software/hardware, seeds, configuration, checkpoint hash, metrics and resource usage. Select using validation data only; report held-out test results after settings are frozen. Document negative results and limitations. A proposed 5% improvement is a hypothesis, not a result.
 
-The first target is electronic spatial extent (R2), followed by dipole magnitude, HOMO-LUMO gap and U0. Study 003 describes the split audit and proposed benchmarks. No real molecular data has been loaded yet.
+The first target is electronic spatial extent (R2), followed by dipole magnitude, HOMO-LUMO gap and U0. Study 003 describes the split audit and proposed benchmarks. The first audited T036 subset benchmark is complete; full-QM9 and multi-property training remain pending.
