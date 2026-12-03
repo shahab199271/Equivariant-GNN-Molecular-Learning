@@ -50,7 +50,19 @@ def run_epoch(model, loader, device, optimizer=None, collect=False, loss_scale=1
     return metrics, predictions
 
 
-def fit_neural(model, train, val, device, epochs, lr, weight_decay, checkpoint, loss_scale=1.):
+def epoch_learning_rate(initial, epoch, epochs, schedule="fixed"):
+    if not 1 <= epoch <= epochs or initial <= 0 or not math.isfinite(initial):
+        raise ValueError("Invalid learning-rate arguments")
+    if schedule == "fixed":
+        return initial
+    if schedule != "cosine":
+        raise ValueError("Unknown schedule")
+    progress = (epoch - 1) / max(epochs - 1, 1)
+    return initial * (.05 + .95 * .5 * (1 + math.cos(math.pi * progress)))
+
+
+def fit_neural(model, train, val, device, epochs, lr, weight_decay, checkpoint, loss_scale=1.,
+               schedule="fixed"):
     if not math.isfinite(loss_scale) or loss_scale <= 0:
         raise ValueError("Invalid training loss scale")
     if epochs < 1:
@@ -58,9 +70,12 @@ def fit_neural(model, train, val, device, epochs, lr, weight_decay, checkpoint, 
     optimizer = torch.optim.Adam(model.parameters(), lr=lr, weight_decay=weight_decay)
     history, best, best_epoch = [], float("inf"), None
     for epoch in range(1, epochs + 1):
+        current_lr = epoch_learning_rate(lr, epoch, epochs, schedule)
+        for group in optimizer.param_groups:
+            group["lr"] = current_lr
         train_metrics, _ = run_epoch(model, train, device, optimizer, loss_scale=loss_scale)
         val_metrics, _ = run_epoch(model, val, device)
-        history.append({"epoch": epoch, "train": train_metrics, "val": val_metrics})
+        history.append({"epoch": epoch, "lr": current_lr, "train": train_metrics, "val": val_metrics})
         if val_metrics["mae"] < best:
             best, best_epoch = val_metrics["mae"], epoch
             torch.save(model.state_dict(), checkpoint)

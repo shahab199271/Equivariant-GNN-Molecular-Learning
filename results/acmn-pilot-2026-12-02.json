@@ -1,0 +1,75 @@
+{
+  "scope": "validation-only single-seed pilot",
+  "source_commit": "1613fc0040b0ad715135956a278b2860c335645c",
+  "workflow_run": 46975064269,
+  "aggregate_job": 143814412074,
+  "artifact": 15656394929,
+  "seed": 42,
+  "train_n": 17440,
+  "val_n": 2180,
+  "epochs": 25,
+  "test": null,
+  "target": [
+    "r2",
+    "bohr^2"
+  ],
+  "source_note": "Rounded values transcribed from audited aggregate log, not raw predictions.",
+  "results": [
+    {
+      "variant": "acmn-4-radial",
+      "mae": 1.10416,
+      "rmse": 1.59474,
+      "parameters": 68257,
+      "best_epoch": 25,
+      "train_seconds": 381.83
+    },
+    {
+      "variant": "distance-normalized",
+      "mae": 5.86104,
+      "rmse": 8.2677,
+      "parameters": 51969,
+      "best_epoch": 21,
+      "train_seconds": 269.01
+    },
+    {
+      "variant": "acmn-4",
+      "mae": 8.31037,
+      "rmse": 11.45718,
+      "parameters": 68257,
+      "best_epoch": 24,
+      "train_seconds": 351.63
+    },
+    {
+      "variant": "acmn-3",
+      "mae": 8.43756,
+      "rmse": 11.77448,
+      "parameters": 67745,
+      "best_epoch": 23,
+      "train_seconds": 461.78
+    },
+    {
+      "variant": "acmn-2",
+      "mae": 11.28699,
+      "rmse": 15.07236,
+      "parameters": 66721,
+      "best_epoch": 23,
+      "train_seconds": 493.05
+    },
+    {
+      "variant": "acmn-1",
+      "mae": 11.42526,
+      "rmse": 14.91183,
+      "parameters": 64657,
+      "best_epoch": 25,
+      "train_seconds": 455.52
+    },
+    {
+      "variant": "acmn-0",
+      "mae": 18.64279,
+      "rmse": 27.97801,
+      "parameters": 62593,
+      "best_epoch": 22,
+      "train_seconds": 286.11
+    }
+  ]
+}
