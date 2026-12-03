@@ -57,7 +57,7 @@ See the [full results and limitations](results/t036-benchmark-2026-12-02.md). Th
 
 ## Phase 3 — ACMN research
 
-[Phase 3.1 architecture and validation-only pilot](docs/acmn-phase3.md): radial bases, invariant scalar updates, local equivariant Cartesian moments through rank 2, mixed contractions, chemical gates and train-only radial residual readout. Accuracy results pending; no new test-set results or novelty claim.
+[Phase 3.1 architecture and validation-only pilot](docs/acmn-phase3.md): radial bases, invariant scalar updates, local equivariant Cartesian moments through rank 2, mixed contractions, chemical gates and train-only radial residual readout. The audited pilot reached validation MAE 1.10416 bohr² with ACMN-4-Radial (seed 42); see [pilot results](results/acmn-pilot-2026-12-02.json). The [Phase 3.2 refinement protocol](docs/acmn-phase3-refinement.md) registers three-seed residual controls and longer training. No ACMN test-set result or novelty claim.
 
 ## QM9 pipeline and reference baselines
 

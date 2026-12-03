@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "scope": "phase3.2 multi-seed validation-only residual refinement",
+  "protocol": "t036",
+  "target_index": 5,
+  "target": [
+    "r2",
+    "bohr^2"
+  ],
+  "variants": {
+    "distance-radial": {
+      "backbone": "distance",
+      "prior": "centroid",
+      "epochs": 25,
+      "schedule": "fixed"
+    },
+    "acmn-0-radial": {
+      "backbone": "scalar",
+      "prior": "centroid",
+      "epochs": 25,
+      "schedule": "fixed"
+    },
+    "acmn-0-chemical-radial": {
+      "backbone": "scalar-chemical",
+      "prior": "centroid",
+      "epochs": 25,
+      "schedule": "fixed"
+    },
+    "acmn-4-radial": {
+      "backbone": "moments",
+      "prior": "centroid",
+      "epochs": 25,
+      "schedule": "fixed"
+    },
+    "acmn-4-radial-long": {
+      "backbone": "moments",
+      "prior": "centroid",
+      "epochs": 75,
+      "schedule": "cosine"
+    },
+    "acmn-4-mass-long": {
+      "backbone": "moments",
+      "prior": "mass",
+      "epochs": 75,
+      "schedule": "cosine"
+    }
+  },
+  "batch_size": 32,
+  "width": 64,
+  "layers": 2,
+  "moment_channels": 8,
+  "radial_count": 16,
+  "cutoff_angstrom": 8,
+  "lr": 0.0002,
+  "weight_decay": 1e-8,
+  "device": "cpu",
+  "selection": "validation MAE only; no test evaluation",
+  "seeds": [
+    42,
+    420,
+    2026
+  ],
+  "notes": "All share fixed data splits, width, LR, batch size and seed matrix. Compare first four at 25 epochs; long variants change schedule and budget jointly. Compare the long variants to isolate center choice. No test access or statistical superiority claim."
+}
