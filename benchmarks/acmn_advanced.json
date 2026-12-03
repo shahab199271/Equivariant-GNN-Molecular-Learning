@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "scope": "phase3.3 persistent equivariant states and geometric attention validation",
+  "protocol": "t036",
+  "target_index": 5,
+  "target": [
+    "r2",
+    "bohr^2"
+  ],
+  "variants": {
+    "distance-mass-75": {
+      "backbone": "distance",
+      "prior": "mass",
+      "epochs": 75,
+      "schedule": "cosine"
+    },
+    "scalar-chemical-mass-75": {
+      "backbone": "scalar-chemical",
+      "prior": "mass",
+      "epochs": 75,
+      "schedule": "cosine"
+    },
+    "local-moments-mass-75": {
+      "backbone": "moments",
+      "prior": "mass",
+      "epochs": 75,
+      "schedule": "cosine"
+    },
+    "persistent-mass-75": {
+      "backbone": "persistent",
+      "prior": "mass",
+      "epochs": 75,
+      "schedule": "cosine"
+    },
+    "attention-mass-75": {
+      "backbone": "persistent-attention",
+      "prior": "mass",
+      "epochs": 75,
+      "schedule": "cosine"
+    },
+    "local-moments-mass-150": {
+      "backbone": "moments",
+      "prior": "mass",
+      "epochs": 150,
+      "schedule": "cosine"
+    },
+    "attention-mass-150": {
+      "backbone": "persistent-attention",
+      "prior": "mass",
+      "epochs": 150,
+      "schedule": "cosine"
+    }
+  },
+  "batch_size": 32,
+  "width": 64,
+  "layers": 2,
+  "moment_channels": 8,
+  "radial_count": 16,
+  "cutoff_angstrom": 8,
+  "lr": 0.0002,
+  "weight_decay": 1e-8,
+  "device": "cpu",
+  "selection": "validation MAE only; no test evaluation",
+  "seeds": [
+    42,
+    420,
+    2026
+  ],
+  "notes": "All share mass prior, original frozen train/validation split, width, layers, initial LR, batch size, seeds and cosine schedule family. Equal-epoch comparisons are not parameter/FLOP matched. Longer runs also change the cosine schedule duration. Test split not evaluated. Validation MAE below 0.1 is aspirational.",
+  "contrasts": [
+    [
+      "scalar-chemical-mass-75",
+      "distance-mass-75"
+    ],
+    [
+      "local-moments-mass-75",
+      "scalar-chemical-mass-75"
+    ],
+    [
+      "persistent-mass-75",
+      "local-moments-mass-75"
+    ],
+    [
+      "attention-mass-75",
+      "persistent-mass-75"
+    ],
+    [
+      "local-moments-mass-150",
+      "local-moments-mass-75"
+    ],
+    [
+      "attention-mass-150",
+      "attention-mass-75"
+    ],
+    [
+      "attention-mass-150",
+      "local-moments-mass-150"
+    ]
+  ]
+}
