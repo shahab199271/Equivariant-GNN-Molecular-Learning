@@ -25,7 +25,9 @@ jobs:
           python-version: '3.11'
       - run: pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -r requirements-research.txt
-      - run: pip install --only-binary=:all: torch_scatter torch_sparse torch_cluster -f https://data.pyg.org/whl/torch-2.8.0+cpu.html
+      - name: Install compiled PyG extensions
+        run: |
+          pip install --only-binary=:all: torch_scatter torch_sparse torch_cluster -f https://data.pyg.org/whl/torch-2.8.0+cpu.html
       - run: pip install 'gotennet @ git+https://github.com/sarpaykent/GotenNet.git@44c945bccf5ae2cf68d61b2fd32ae1e5be3db8d6'
       - run: pip check
       - run: REQUIRE_GOTENNET=1 python -m pytest -q tests/test_gotennet_optional.py
