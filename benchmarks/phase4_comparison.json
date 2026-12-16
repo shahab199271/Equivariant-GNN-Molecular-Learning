@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "scope": "phase4.1 validation-only controlled comparison",
+  "protocol": "t036",
+  "target": [
+    "r2",
+    "bohr^2"
+  ],
+  "target_index": 5,
+  "seeds": [
+    42,
+    420,
+    2026
+  ],
+  "epochs": 225,
+  "batch_size": 32,
+  "lr": 0.0002,
+  "weight_decay": 1e-8,
+  "schedule": "cosine",
+  "reference_parameters": 127611,
+  "parameter_tolerance": 0.05,
+  "variants": {
+    "acmn-mass": {
+      "backbone": "acmn",
+      "prior": "mass",
+      "width": 64,
+      "layers": 2
+    },
+    "acmn-raw": {
+      "backbone": "acmn",
+      "prior": "none",
+      "width": 64,
+      "layers": 2
+    },
+    "egnn-mass": {
+      "backbone": "egnn",
+      "prior": "mass",
+      "width": 76,
+      "layers": 3
+    },
+    "egnn-raw": {
+      "backbone": "egnn",
+      "prior": "none",
+      "width": 76,
+      "layers": 3
+    },
+    "painn-mass": {
+      "backbone": "painn",
+      "prior": "mass",
+      "width": 58,
+      "layers": 3
+    },
+    "painn-raw": {
+      "backbone": "painn",
+      "prior": "none",
+      "width": 58,
+      "layers": 3
+    }
+  },
+  "notes": "Provisional registered settings; verify parameter counts and smoke tests before any full matrix. Equal epochs, not equal compute. All three adapters use chemical bond features. GotenNet pending. No test access.",
+  "contrasts": [
+    [
+      "acmn-mass",
+      "egnn-mass"
+    ],
+    [
+      "acmn-mass",
+      "painn-mass"
+    ],
+    [
+      "acmn-raw",
+      "egnn-raw"
+    ],
+    [
+      "acmn-raw",
+      "painn-raw"
+    ],
+    [
+      "acmn-mass",
+      "acmn-raw"
+    ],
+    [
+      "egnn-mass",
+      "egnn-raw"
+    ],
+    [
+      "painn-mass",
+      "painn-raw"
+    ]
+  ]
+}

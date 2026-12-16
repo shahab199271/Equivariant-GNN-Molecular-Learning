@@ -1,0 +1,27 @@
+name: Optional GotenNet integration
+on:
+  pull_request:
+    paths:
+      - 'geomol/gotennet_adapter.py'
+      - 'tests/test_gotennet_optional.py'
+      - '.github/workflows/gotennet-compat.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  upstream:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements-research.txt
+      - run: pip install --only-binary=:all: torch_scatter torch_sparse torch_cluster -f https://data.pyg.org/whl/torch-2.8.0+cpu.html
+      - run: pip install 'gotennet @ git+https://github.com/sarpaykent/GotenNet.git@44c945bccf5ae2cf68d61b2fd32ae1e5be3db8d6'
+      - run: pip check
+      - run: REQUIRE_GOTENNET=1 python -m pytest -q tests/test_gotennet_optional.py
