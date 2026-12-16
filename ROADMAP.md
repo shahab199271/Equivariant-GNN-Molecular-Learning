@@ -6,12 +6,14 @@ Maintainer: Shahab Baloochi
 - [x] Phase 1: QM9 data adapter, dataset checksums, molecule-ID split manifests, unit tests, train-only normalization.
 - [x] Phase 2: independent T036 reproduction with three seeds and mean/median/counts/radial fits.
   - [ ] Matched-budget GCN, GIN/GINE and external reference comparisons remain pending.
-- [ ] Phase 3: ACMN architecture development.
+- [x] Phase 3: ACMN architecture development.
   - [x] 3.1 Local Cartesian moments, chemical gates and radial residual pilot.
   - [x] 3.2 Mass-centered prior and three-seed residual refinement.
   - [x] 3.3 Persistent vector/tensor states and geometric attention; 21 audited validation runs.
-  - [ ] 3.4 Higher-order local moments, multiscale attention, adaptive readout and parameter-matched control.
+  - [x] 3.4 Higher-order local moments, multiscale attention, adaptive readout and parameter-matched control; 21 audited validation runs.
 - [ ] Phase 4: controlled comparison with EGNN, PaiNN and GotenNet, then additional directional/attention models where justified.
+  - [ ] 4.1 Independent EGNN-style adapter and tests added; CI and matched training pending. See [protocol](docs/acmn-phase4-benchmark.md).
+  - [ ] 4.2 Previously unused confirmatory molecules and frozen evaluation.
 - [ ] Phase 5: label-efficiency and OOD tests, uncertainty, multiple seeds and paired error analyses.
 - [ ] Phase 6: GPU profiling, sparse operations and potential Triton optimization only after correctness.
 - [ ] Phase 7: scientific review, documented reproducibility and research release if supported by results.
