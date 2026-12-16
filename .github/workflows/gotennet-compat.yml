@@ -29,5 +29,9 @@ jobs:
         run: |
           pip install --only-binary=:all: torch_scatter torch_sparse torch_cluster -f https://data.pyg.org/whl/torch-2.8.0+cpu.html
       - run: pip install 'gotennet @ git+https://github.com/sarpaykent/GotenNet.git@44c945bccf5ae2cf68d61b2fd32ae1e5be3db8d6'
+      - name: Install upstream runtime imports omitted from core metadata
+        run: |
+          pip install omegaconf==2.3.0 pytorch-lightning==2.2.5
+          python -c "import gotennet; print(gotennet.__version__)"
       - run: pip check
       - run: REQUIRE_GOTENNET=1 python -m pytest -q tests/test_gotennet_optional.py
