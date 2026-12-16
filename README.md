@@ -61,7 +61,7 @@ See the [full results and limitations](results/t036-benchmark-2026-12-02.md). Th
 
 ## Phase 4 — Controlled benchmarking
 
-[Development protocol](docs/acmn-phase4-benchmark.md): independent EGNN-style adapter and symmetry checks; comparative training and confirmatory results remain pending.
+[Development protocol](docs/acmn-phase4-benchmark.md): independent EGNN- and PaiNN-style adapters, shared raw/mass-prior trainer and symmetry checks; comparative training and confirmatory results remain pending. The [live TeachOpenCADD T036 tutorial](https://projects.volkamerlab.org/teachopencadd/talktorials/T036_e3_equivariant_gnn.html) remains the original educational reference.
 
 ## QM9 pipeline and reference baselines
 
