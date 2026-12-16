@@ -1,0 +1,107 @@
+{
+  "scope": "validation only; T036 subset",
+  "source_commit": "7e93f6e4768c122cdde68979496e3f29166090f5",
+  "merge_commit": "caba1a8b442d36ad4446ec057f6aca648e76c139",
+  "workflow_run": 47202526686,
+  "run_attempt": 2,
+  "aggregate_job": 145267422931,
+  "artifact": 15876531294,
+  "successful_full_225_seed_420_job": 145079419714,
+  "full_225_seed_420_artifact": 15876915699,
+  "seeds": [
+    42,
+    420,
+    2026
+  ],
+  "train_n": 17440,
+  "val_n": 2180,
+  "epochs_total": 3600,
+  "tests_passed": 113,
+  "test": null,
+  "target": [
+    "r2",
+    "bohr^2"
+  ],
+  "source_note": "Rounded aggregate values transcribed from the successful aggregate job log (2026-12-04); full-225 per-seed values from successful training job logs. Archived 2026-12-16. Duplicate queued job metadata persists but the successful job, artifact and aggregate are independently verified.",
+  "results": [
+    {
+      "variant": "full-225",
+      "mae_mean": 0.07397,
+      "mae_sd": 0.00131,
+      "rmse_mean": 0.11046,
+      "rmse_sd": 0.00668,
+      "parameters": 127611
+    },
+    {
+      "variant": "attention-225",
+      "mae_mean": 0.08996,
+      "mae_sd": 0.00291,
+      "rmse_mean": 0.13387,
+      "rmse_sd": 0.00623,
+      "parameters": 95657
+    },
+    {
+      "variant": "full-150",
+      "mae_mean": 0.09516,
+      "mae_sd": 0.00205,
+      "rmse_mean": 0.13899,
+      "rmse_sd": 0.00776,
+      "parameters": 127611
+    },
+    {
+      "variant": "rank3-150",
+      "mae_mean": 0.10928,
+      "mae_sd": 0.00685,
+      "rmse_mean": 0.1606,
+      "rmse_sd": 0.01368,
+      "parameters": 119161
+    },
+    {
+      "variant": "attention-matched-150",
+      "mae_mean": 0.11026,
+      "mae_sd": 0.00795,
+      "rmse_mean": 0.16028,
+      "rmse_sd": 0.00748,
+      "parameters": 128945
+    },
+    {
+      "variant": "multiscale-150",
+      "mae_mean": 0.11151,
+      "mae_sd": 0.00309,
+      "rmse_mean": 0.16123,
+      "rmse_sd": 0.00776,
+      "parameters": 97353
+    },
+    {
+      "variant": "attention-150",
+      "mae_mean": 0.11568,
+      "mae_sd": 0.00314,
+      "rmse_mean": 0.17084,
+      "rmse_sd": 0.0045,
+      "parameters": 95657
+    }
+  ],
+  "full_225_by_seed": [
+    {
+      "seed": 42,
+      "mae": 0.07515324583841027,
+      "rmse": 0.11817199693733199,
+      "best_epoch": 224,
+      "job": 145079422516
+    },
+    {
+      "seed": 420,
+      "mae": 0.07256660811398008,
+      "rmse": 0.10646137691585904,
+      "best_epoch": 219,
+      "job": 145079419714
+    },
+    {
+      "seed": 2026,
+      "mae": 0.07417545843561855,
+      "rmse": 0.10673948287081372,
+      "best_epoch": 211,
+      "job": 145079422508
+    }
+  ]
+}
