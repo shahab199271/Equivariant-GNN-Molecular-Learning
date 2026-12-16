@@ -1,0 +1,89 @@
+{
+  "scope": "validation only; T036 subset",
+  "source_commit": "47d9981c70dc2636469789d33b46e6b86f10209b",
+  "workflow_run": 47134167705,
+  "aggregate_job": 144580014231,
+  "artifact": 15770818849,
+  "seeds": [
+    42,
+    420,
+    2026
+  ],
+  "train_n": 17440,
+  "val_n": 2180,
+  "epochs_total": 2025,
+  "test": null,
+  "target": [
+    "r2",
+    "bohr^2"
+  ],
+  "source_note": "Rounded values transcribed from the audited aggregate job log; individual MAE values from completed job logs.",
+  "results": [
+    {
+      "variant": "attention-mass-150",
+      "mae_mean": 0.11568,
+      "mae_sd": 0.00314,
+      "rmse_mean": 0.17084,
+      "rmse_sd": 0.0045,
+      "parameters": 95657
+    },
+    {
+      "variant": "local-moments-mass-150",
+      "mae_mean": 0.15283,
+      "mae_sd": 0.00675,
+      "rmse_mean": 0.22821,
+      "rmse_sd": 0.01209,
+      "parameters": 68257
+    },
+    {
+      "variant": "attention-mass-75",
+      "mae_mean": 0.17434,
+      "mae_sd": 0.00735,
+      "rmse_mean": 0.25239,
+      "rmse_sd": 0.01009,
+      "parameters": 95657
+    },
+    {
+      "variant": "persistent-mass-75",
+      "mae_mean": 0.20443,
+      "mae_sd": 0.00226,
+      "rmse_mean": 0.29391,
+      "rmse_sd": 0.00185,
+      "parameters": 78849
+    },
+    {
+      "variant": "local-moments-mass-75",
+      "mae_mean": 0.21793,
+      "mae_sd": 0.01046,
+      "rmse_mean": 0.317,
+      "rmse_sd": 0.01654,
+      "parameters": 68257
+    },
+    {
+      "variant": "distance-mass-75",
+      "mae_mean": 0.27806,
+      "mae_sd": 0.01442,
+      "rmse_mean": 0.39012,
+      "rmse_sd": 0.01652,
+      "parameters": 51969
+    },
+    {
+      "variant": "scalar-chemical-mass-75",
+      "mae_mean": 0.41511,
+      "mae_sd": 0.02155,
+      "rmse_mean": 0.58895,
+      "rmse_sd": 0.04053,
+      "parameters": 63105
+    }
+  ],
+  "attention_150_by_seed": [
+    0.11448374057034834,
+    0.11924291488227494,
+    0.11332140581323466
+  ],
+  "local_150_by_seed": [
+    0.1454226012623638,
+    0.15446495966080132,
+    0.15861577025247275
+  ]
+}

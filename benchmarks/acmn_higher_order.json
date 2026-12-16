@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "scope": "phase3.4 higher-order and multiscale attention validation",
+  "protocol": "t036",
+  "target_index": 5,
+  "target": [
+    "r2",
+    "bohr^2"
+  ],
+  "variants": {
+    "attention-150": {
+      "backbone": "attention",
+      "prior": "mass",
+      "epochs": 150,
+      "schedule": "cosine"
+    },
+    "attention-matched-150": {
+      "backbone": "attention-matched",
+      "prior": "mass",
+      "epochs": 150,
+      "schedule": "cosine"
+    },
+    "multiscale-150": {
+      "backbone": "multiscale",
+      "prior": "mass",
+      "epochs": 150,
+      "schedule": "cosine"
+    },
+    "rank3-150": {
+      "backbone": "rank3",
+      "prior": "mass",
+      "epochs": 150,
+      "schedule": "cosine"
+    },
+    "full-150": {
+      "backbone": "full",
+      "prior": "mass",
+      "epochs": 150,
+      "schedule": "cosine"
+    },
+    "attention-225": {
+      "backbone": "attention",
+      "prior": "mass",
+      "epochs": 225,
+      "schedule": "cosine"
+    },
+    "full-225": {
+      "backbone": "full",
+      "prior": "mass",
+      "epochs": 225,
+      "schedule": "cosine"
+    }
+  },
+  "batch_size": 32,
+  "width": 64,
+  "layers": 2,
+  "moment_channels": 8,
+  "radial_count": 16,
+  "cutoff_angstrom": 8,
+  "lr": 0.0002,
+  "weight_decay": 1e-8,
+  "device": "cpu",
+  "selection": "validation MAE only; no test evaluation",
+  "seeds": [
+    42,
+    420,
+    2026
+  ],
+  "notes": "All share frozen train/validation identities, mass prior, seed matrix, Adam and initial LR. Parameter-matched control selects nearest width divisible by four; acceptance within 5% of full-150 trainable parameters. Other variants have width 64. Not FLOP-matched. Longer runs also change cosine schedule duration. No holdout evaluation. MAE below 0.075 is aspirational.",
+  "contrasts": [
+    [
+      "attention-matched-150",
+      "attention-150"
+    ],
+    [
+      "multiscale-150",
+      "attention-150"
+    ],
+    [
+      "rank3-150",
+      "multiscale-150"
+    ],
+    [
+      "full-150",
+      "rank3-150"
+    ],
+    [
+      "full-150",
+      "attention-matched-150"
+    ],
+    [
+      "attention-225",
+      "attention-150"
+    ],
+    [
+      "full-225",
+      "full-150"
+    ],
+    [
+      "full-225",
+      "attention-225"
+    ]
+  ]
+}
