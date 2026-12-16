@@ -5,6 +5,10 @@ on:
       - 'geomol/gotennet_adapter.py'
       - 'tests/test_gotennet_optional.py'
       - '.github/workflows/gotennet-compat.yml'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/gotennet-compat.yml'
   workflow_dispatch:
 permissions:
   contents: read
