@@ -57,5 +57,35 @@
       "layers": 3
     }
   },
-  "notes": "Provisional registered settings; verify parameter counts and smoke tests before any full matrix. Equal epochs, not equal compute. All three adapters use chemical bond features. GotenNet pending. No test access."
+  "notes": "Provisional registered settings; verify parameter counts and smoke tests before any full matrix. Equal epochs, not equal compute. All three adapters use chemical bond features. GotenNet pending. No test access.",
+  "contrasts": [
+    [
+      "acmn-mass",
+      "egnn-mass"
+    ],
+    [
+      "acmn-mass",
+      "painn-mass"
+    ],
+    [
+      "acmn-raw",
+      "egnn-raw"
+    ],
+    [
+      "acmn-raw",
+      "painn-raw"
+    ],
+    [
+      "acmn-mass",
+      "acmn-raw"
+    ],
+    [
+      "egnn-mass",
+      "egnn-raw"
+    ],
+    [
+      "painn-mass",
+      "painn-raw"
+    ]
+  ]
 }
