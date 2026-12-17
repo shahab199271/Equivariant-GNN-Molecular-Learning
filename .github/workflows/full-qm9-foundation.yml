@@ -1,0 +1,41 @@
+name: Full QM9 multi-property foundation
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'geomol/full_qm9.py'
+      - 'geomol/multiproperty.py'
+      - 'scripts/full_qm9_smoke.py'
+      - 'tests/test_full_qm9.py'
+      - '.github/workflows/full-qm9-foundation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  OMP_NUM_THREADS: '2'
+  MKL_NUM_THREADS: '2'
+  PYTHONHASHSEED: '0'
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements-research.txt
+      - run: python -m pytest -q
+      - run: python -m scripts.full_qm9_smoke --root data --manifest runs/full-v2.json --output runs/multiproperty-smoke
+      - run: python -m pip freeze > runs/multiproperty-smoke/environment.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: full-qm9-foundation-smoke
+          path: |
+            runs/full-v2.json
+            runs/multiproperty-smoke/
+          if-no-files-found: error
+          retention-days: 90
